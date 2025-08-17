@@ -1,0 +1,34 @@
+<div class="dashboard">
+  <app-toolbar></app-toolbar>
+
+  <div class="dashboard-content">
+    <div class="container container-tight">
+
+      <app-progress-spinner *ngIf="(surveyDetailsIsLoading$ | async) || (answersListIsLoading$ | async)"></app-progress-spinner>
+
+      <ng-container *ngIf="!(surveyDetailsIsLoading$ | async) && !(answersListIsLoading$ | async)">
+        <div class="title-wrapper">
+          <button routerLink="/dashboard" mat-mini-fab color="warn">
+            <mat-icon>home</mat-icon>
+          </button>
+          <h1>{{ (surveyDetails$ | async)?.title }}</h1>
+        </div>
+
+        <div class="link">
+          <p>Link do ankiety:</p>
+          <a [routerLink]="answersFormLink" target="_blank">{{ displayAnswersFormLink }}</a>
+        </div>
+
+        <canvas baseChart
+          class="question-chart"
+          [data]="barChartData"
+          [options]="barChartOptions"
+          [plugins]="barChartPlugins"
+          [legend]="barChartLegend"
+          [type]="'bar'">
+        </canvas>
+      </ng-container>
+
+    </div>
+  </div>
+</div>

@@ -1,0 +1,11 @@
+<mat-card class="card">
+  <h2>{{ survey.title }}</h2>
+  <div class="card-actions">
+    <button mat-stroked-button color="warn" (click)="removeSurvey(survey.id)" class="icon-margin">
+      <mat-icon> delete </mat-icon>Usuń
+    </button>
+    <button [routerLink]="'/survey/' + survey.id" mat-stroked-button color="warn" class="icon-margin">
+      <mat-icon> open_in_new </mat-icon>Szczegóły
+    </button>
+  </div>
+</mat-card>

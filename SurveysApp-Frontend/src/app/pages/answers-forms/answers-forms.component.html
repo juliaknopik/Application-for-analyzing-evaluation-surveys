@@ -1,0 +1,41 @@
+<div class="dashboard">
+  <div class="dashboard-content">
+    <div class="container container-tight">
+
+      <ng-container *ngIf="!isExpired">
+        <app-progress-spinner *ngIf="(surveyDetailsIsLoading$ | async)"></app-progress-spinner>
+
+        <ng-container *ngIf="!(surveyDetailsIsLoading$ | async)">
+          <div class="title-wrapper">
+            <h1>{{ (surveyDetails$ | async)?.title }}</h1>
+          </div>
+
+          <form [formGroup]="answersForm" (ngSubmit)="onSubmit()">
+            <div *ngFor="let question of surveyDetailsQuestions; let i = index" class="question">
+              <p class="question-title">{{ question }}</p>
+
+              <mat-slider
+                [formControlName]="'question' + (i + 1)"
+                class="question-slider"
+                color="warn"
+                thumbLabel="true"
+                step="1"
+                min="0"
+                max="10"
+              ></mat-slider>
+            </div>
+
+            <button mat-flat-button color="warn" type="submit">Wyślij odpowiedzi</button>
+          </form>
+        </ng-container>
+      </ng-container>
+
+      <ng-container *ngIf="isExpired">
+        <div class="title-wrapper">
+          <h1>Dziękujemy za wypełnienie ankiety!</h1>
+        </div>
+      </ng-container>
+
+    </div>
+  </div>
+</div>

@@ -1,0 +1,11 @@
+<div class="cards">
+  <app-progress-spinner *ngIf="(surveysListIsLoading$ | async)"></app-progress-spinner>
+
+  <ng-container *ngIf="!(surveysListIsLoading$ | async)">
+    <app-card
+      *ngFor="let survey of (surveysList$ | async)"
+      [survey]="survey"
+      class="card"
+    ></app-card>
+  </ng-container>
+</div>
